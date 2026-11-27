@@ -17,6 +17,7 @@ type CriuOpts struct {
 	LeaveRunning            bool               // leave container in running state after checkpoint
 	TcpEstablished          bool               // checkpoint/restore established TCP connections
 	TcpSkipInFlight         bool               // skip in-flight TCP connections
+	TcpClose                bool               // close established TCP connections instead of restoring them
 	LinkRemap               bool               // allow one to link unlinked files back when possible
 	ExternalUnixConnections bool               // allow external unix connections
 	ShellJob                bool               // allow to dump and restore shell jobs

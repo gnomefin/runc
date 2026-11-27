@@ -38,6 +38,10 @@ using the runc checkpoint command.`,
 			Usage: "allow open tcp connections",
 		},
 		cli.BoolFlag{
+			Name:  "tcp-close",
+			Usage: "close open tcp connections on restore",
+		},
+		cli.BoolFlag{
 			Name:  "ext-unix-sk",
 			Usage: "allow external unix sockets",
 		},
@@ -53,6 +57,10 @@ using the runc checkpoint command.`,
 			Name:  "manage-cgroups-mode",
 			Value: "",
 			Usage: "cgroups mode: soft|full|strict|ignore (default: soft)",
+		},
+		cli.BoolFlag{
+			Name:  "link-remap",
+			Usage: "accepted for symmetry with checkpoint; restore follows the image",
 		},
 		cli.StringFlag{
 			Name:  "bundle, b",
