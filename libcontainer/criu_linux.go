@@ -30,6 +30,11 @@ import (
 	"github.com/opencontainers/runc/libcontainer/utils"
 )
 
+// CRIU's RPC API does not write cpuinfo.img unless CPU_CAP_IMAGE is explicit.
+// Preserve its default FPU and instruction checks and persist the data needed
+// to reject restores onto an incompatible host before any process is resumed.
+const criuCPUCapDefaultWithImage uint32 = (1 << 0) | (1 << 2) | (1 << 3)
+
 var criuFeatures *criurpc.CriuFeatures
 
 var ErrCriuMissingFeatures = errors.New("criu is missing features")
@@ -355,6 +360,7 @@ func (c *Container) Checkpoint(criuOpts *CriuOpts) error {
 
 	rpcOpts := criurpc.CriuOpts{
 		ImagesDirFd:       mkPtr(int32(imageDir.Fd())),
+		CpuCap:            mkPtr(criuCPUCapDefaultWithImage),
 		LogLevel:          mkPtr(int32(2)),
 		LogFile:           mkPtr(logFile),
 		Root:              mkPtr(c.config.Rootfs),
@@ -726,6 +732,7 @@ func (c *Container) Restore(process *Process, criuOpts *CriuOpts) error {
 		Type: &t,
 		Opts: &criurpc.CriuOpts{
 			ImagesDirFd:       mkPtr(int32(imageDir.Fd())),
+			CpuCap:            mkPtr(criuCPUCapDefaultWithImage),
 			EvasiveDevices:    mkPtr(true),
 			LogLevel:          mkPtr(int32(2)),
 			LogFile:           mkPtr(logFile),
