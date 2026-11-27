@@ -743,6 +743,9 @@ func (c *Container) Restore(process *Process, criuOpts *CriuOpts) error {
 			OrphanPtsMaster:   mkPtr(true),
 			AutoDedup:         mkPtr(criuOpts.AutoDedup),
 			LazyPages:         mkPtr(criuOpts.LazyPages),
+			// levers9: restore mounts with CRIU's compatibility (pre mount-v2)
+			// engine, as the levers9 fork has done since runc 1.3.0-rc.1.
+			MntnsCompatMode: mkPtr(true),
 		},
 	}
 
