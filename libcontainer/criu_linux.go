@@ -355,7 +355,7 @@ func (c *Container) Checkpoint(criuOpts *CriuOpts) error {
 
 	rpcOpts := criurpc.CriuOpts{
 		ImagesDirFd:       mkPtr(int32(imageDir.Fd())),
-		LogLevel:          mkPtr(int32(4)),
+		LogLevel:          mkPtr(int32(2)),
 		LogFile:           mkPtr(logFile),
 		Root:              mkPtr(c.config.Rootfs),
 		ManageCgroups:     mkPtr(true), // Obsoleted by ManageCgroupsMode.
@@ -727,7 +727,7 @@ func (c *Container) Restore(process *Process, criuOpts *CriuOpts) error {
 		Opts: &criurpc.CriuOpts{
 			ImagesDirFd:       mkPtr(int32(imageDir.Fd())),
 			EvasiveDevices:    mkPtr(true),
-			LogLevel:          mkPtr(int32(4)),
+			LogLevel:          mkPtr(int32(2)),
 			LogFile:           mkPtr(logFile),
 			RstSibling:        mkPtr(true),
 			Root:              mkPtr(root),
